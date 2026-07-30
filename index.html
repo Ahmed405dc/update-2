@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تحديث النظام</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        h2 {
+            font-weight: 400;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #e0e0e0;
+        }
+
+        .percentage {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin: 15px 0;
+            color: #3498db;
+        }
+
+        p.sub-text {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            line-height: 1.6;
+            max-width: 300px;
+            transition: all 0.5s ease;
+        }
+
+        .alert-text {
+            color: #e74c3c !important;
+            font-weight: bold;
+            font-size: 1.4rem !important;
+        }
+
+        .prank-text {
+            color: #2ecc71 !important;
+            font-weight: bold;
+            font-size: 1.2rem !important;
+        }
+    </style>
+</head>
+<body onclick="openFullscreen()">
+
+    <div class="spinner" id="loader"></div>
+    <h2 id="main-title">جاري تثبيت تحديث النظام...</h2>
+    <div class="percentage" id="percent">0%</div>
+    <p class="sub-text" id="status-text">يرجى عدم إيقاف تشغيل الجهاز أو الخروج من الصفحة حتى اكتمال التثبيت.</p>
+
+    <script>
+        // دالة تفعيل الشاشة الكاملة عند اللمس
+        function openFullscreen() {
+            let elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            } else if (elem.webkitRequestFullscreen) { /* Safari & Android Webkit */
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) { /* IE11 */
+                elem.msRequestFullscreen();
+            }
+        }
+
+        let count = 0;
+        const percentElement = document.getElementById('percent');
+        const statusText = document.getElementById('status-text');
+        const mainTitle = document.getElementById('main-title');
+        const loader = document.getElementById('loader');
+
+        function updateProgress() {
+            if (count < 99) {
+                count += Math.floor(Math.random() * 3) + 1;
+                if (count > 99) count = 99;
+                percentElement.innerText = count + '%';
+
+                if (count >= 99) {
+                    percentElement.style.display = 'none';
+                    mainTitle.style.display = 'none';
+                    
+                    statusText.className = "sub-text alert-text";
+                    statusText.innerHTML = "⚠️ تم تهكيرك!";
+
+                    setTimeout(() => {
+                        loader.style.display = 'none';
+                        statusText.className = "sub-text prank-text";
+                        statusText.innerHTML = "مقلب من أحمد رامي 😉<br><br>برجاء إعادة الهاتف والبلايستيشن 🎮📱";
+                    }, 2000);
+
+                    return;
+                }
+
+                let randomTime = Math.floor(Math.random() * 800) + 700;
+                setTimeout(updateProgress, randomTime);
+            }
+        }
+
+        setTimeout(updateProgress, 1000);
+    </script>
+</body>
+</html>
